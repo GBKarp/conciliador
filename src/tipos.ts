@@ -15,7 +15,7 @@ export type Par = {
 
 export type Resultado = {
   pares: Par[];
-  /** Entradas que fecham com mais de uma combinação de vendas. */
+  /** Entradas com mais de uma combinação possível, ou com vendas demais pra testar todas. */
   ambiguas: Lancamento[];
   entradasSemVenda: Lancamento[];
   vendasSemEntrada: Lancamento[];

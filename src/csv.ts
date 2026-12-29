@@ -21,6 +21,7 @@ export function lerVendas(texto: string): Lancamento[] {
 
   return linhas.map(({ campos, numero }) => {
     try {
+      if (campos.length > cabecalho.length) throw new Error("tem mais colunas que o cabeçalho");
       return {
         id: campos[id] || `linha-${numero}`,
         data: lerData(campos[data] ?? ""),
@@ -59,7 +60,7 @@ function lerCsv(texto: string, separador: string): { campos: string[]; numero: n
       if (c !== '"') campo += c;
       else if (texto[i + 1] === '"') campo += texto[i++];
       else entreAspas = false;
-    } else if (c === '"') entreAspas = true;
+    } else if (c === '"' && campo.trim() === "") entreAspas = true;
     else if (c === separador) {
       campos.push(campo.trim());
       campo = "";

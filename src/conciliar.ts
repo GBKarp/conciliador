@@ -2,6 +2,7 @@ import type { Lancamento, Par, Resultado } from "./tipos.ts";
 
 const DIA = 86_400_000;
 const LIMITE_DE_PASSOS = 200_000;
+const LIMITE_DE_VENDAS = 1_000; // por combinação, pra recursão não estourar a pilha
 
 export type Opcoes = {
   /** Quantos dias depois da venda o dinheiro ainda pode cair. Padrão: 3. */
@@ -25,7 +26,7 @@ export function conciliar(extrato: Lancamento[], vendas: Lancamento[], opcoes: O
     for (const v of usadas) abertas.delete(v);
   };
   const candidatas = (entrada: Lancamento) =>
-    [...abertas].filter((v) => v.centavos > 0 && v.centavos <= entrada.centavos && noPrazo(v, entrada, dias));
+    [...abertas].filter((v) => v.centavos > 0 && noPrazo(v, entrada, dias));
 
   for (const [entrada, venda] of valoresExatos([...entradas], [...abertas], dias)) {
     casar(entrada, [venda], "valor exato");
@@ -40,7 +41,7 @@ export function conciliar(extrato: Lancamento[], vendas: Lancamento[], opcoes: O
   for (const entrada of [...entradas]) {
     const { solucoes, completa } = combinacoes(candidatas(entrada), entrada.centavos);
     if (solucoes.length === 1 && completa) casar(entrada, solucoes[0]!, "soma de vendas");
-    else if (solucoes.length > 0) {
+    else if (solucoes.length > 0 || !completa) {
       ambiguas.push(entrada);
       entradas.delete(entrada);
     }
@@ -81,20 +82,28 @@ function combinacoes(vendas: Lancamento[], alvo: number) {
   const solucoes: Lancamento[][] = [];
   const escolhidas: Lancamento[] = [];
   let passos = 0;
+  let completa = true;
 
   const buscar = (i: number, falta: number): void => {
     if (falta === 0) {
       solucoes.push([...escolhidas]);
       return;
     }
-    if (falta < 0 || falta > restante[i]! || solucoes.length > 1 || ++passos > LIMITE_DE_PASSOS) return;
-    escolhidas.push(ordenadas[i]!);
-    buscar(i + 1, falta - ordenadas[i]!.centavos);
-    escolhidas.pop();
-    buscar(i + 1, falta);
+    for (let j = i; j < ordenadas.length && falta <= restante[j]!; j++) {
+      if (solucoes.length > 1 || !completa) return;
+      if (++passos > LIMITE_DE_PASSOS || escolhidas.length >= LIMITE_DE_VENDAS) {
+        completa = false;
+        return;
+      }
+      const venda = ordenadas[j]!;
+      if (venda.centavos > falta) continue;
+      escolhidas.push(venda);
+      buscar(j + 1, falta - venda.centavos);
+      escolhidas.pop();
+    }
   };
   buscar(0, alvo);
-  return { solucoes, completa: passos <= LIMITE_DE_PASSOS };
+  return { solucoes, completa };
 }
 
 function noPrazo(venda: Lancamento, entrada: Lancamento, dias: number): boolean {

@@ -33,7 +33,7 @@ function relatorio(r: Resultado): string {
   const secao = (titulo: string, ls: Lancamento[]) => {
     if (ls.length) linhas.push("", `${titulo} (${ls.length})`, ...ls.map((l) => `${formatar(l)}  ${l.id}`));
   };
-  secao("? Ambíguas, mais de uma combinação fecha", r.ambiguas);
+  secao("? Ambíguas, precisam de alguém olhando", r.ambiguas);
   secao("✖ Entrou no banco sem venda", r.entradasSemVenda);
   secao("✖ Venda que não caiu no banco", r.vendasSemEntrada);
   return linhas.join("\n");
