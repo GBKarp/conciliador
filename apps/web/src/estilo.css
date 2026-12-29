@@ -1,0 +1,58 @@
+@import "@fontsource-variable/public-sans";
+
+:root {
+  --papel: #f3f8f3;
+  --pauta: #bfd4c4;
+  --tinta: #16302a;
+  --apagado: #4d665c;
+  --vermelho: #a3201c;
+  --falta: #fbe9e4;
+  font-family: "Public Sans Variable", system-ui, sans-serif;
+  color: var(--tinta);
+  background: var(--papel);
+}
+
+body { margin: 0; }
+main { max-width: 62rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+
+h1 { font-size: clamp(1.75rem, 5vw, 2.6rem); font-weight: 750; letter-spacing: -0.025em; line-height: 1.1; margin: 0 0 0.6rem; }
+h2 { font-size: 1.25rem; margin: 2.5rem 0 0.75rem; }
+header p { max-width: 60ch; margin: 0; color: var(--apagado); line-height: 1.5; }
+
+.entrada { display: grid; grid-template-columns: 1fr 1fr auto; gap: 1.5rem; margin-top: 2rem; }
+.campo { display: grid; gap: 0.5rem; align-content: start; font-weight: 600; min-width: 0; }
+.campo input { font: inherit; font-weight: 400; color: inherit; max-width: 100%; }
+.campo input[type="file"] { color: transparent; }
+.campo input[type="number"] { width: 5rem; padding: 0.35rem 0.5rem; border: 1px solid var(--apagado); background: #fff; }
+.campo .situacao { font-weight: 400; font-size: 0.9rem; color: var(--apagado); overflow-wrap: anywhere; }
+.campo .erro { color: var(--vermelho); }
+
+button, .campo input::file-selector-button {
+  font: inherit; font-weight: 600; color: #fff; background: var(--tinta); border: 0; padding: 0.5rem 0.9rem; cursor: pointer;
+}
+:focus-visible { outline: 3px solid #2f7fd1; outline-offset: 2px; }
+
+.vazio { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--pauta); }
+.vazio button { margin-left: 0.5rem; }
+
+table { width: 100%; border-collapse: collapse; table-layout: fixed; border-top: 2px solid var(--tinta); }
+th { text-align: left; font-size: 0.9rem; padding: 0.6rem 0.75rem; }
+th:nth-child(2) { width: 10rem; }
+td { vertical-align: top; padding: 0.55rem 0.75rem; border-top: 1px solid var(--pauta); }
+td.situacao { font-size: 0.9rem; color: var(--apagado); border-inline: 1px solid var(--pauta); }
+.pendente td { background: var(--falta); }
+.pendente td.situacao { color: var(--vermelho); font-weight: 650; }
+
+.item { display: grid; grid-template-columns: 3.2rem 1fr auto; gap: 0.5rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.item time { color: var(--apagado); }
+.descricao { overflow-wrap: anywhere; }
+.valor { font-weight: 600; }
+
+@media (max-width: 44rem) {
+  .entrada { grid-template-columns: 1fr; }
+  thead { position: absolute; clip-path: inset(50%); }
+  tr { display: block; border-top: 1px solid var(--pauta); padding: 0.5rem 0; }
+  .pendente { background: var(--falta); }
+  td, td.situacao { display: block; border: 0; padding: 0.15rem 0.75rem; }
+  td:empty { display: none; }
+}

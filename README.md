@@ -4,12 +4,21 @@ Cruza o extrato do banco (OFX) com a planilha de vendas (CSV) e mostra o que bat
 
 Pra pequeno negócio que hoje faz isso no olho, linha por linha.
 
+![Extrato de um lado, vendas do outro e o que não bateu em vermelho](docs/tela.png)
+
 ## Rodando
 
-Precisa de Node 22.18 ou mais novo. Os arquivos de `exemplos/` são fictícios.
+Precisa de Node 22.18 ou mais novo.
+
+```sh
+npm install
+npm run dev
+```
+
+A tela lê os arquivos no próprio navegador, nada é enviado. Também dá pra usar no terminal. Os arquivos de `exemplos/` são fictícios:
 
 ```console
-$ node src/cli.ts exemplos/extrato.ofx exemplos/vendas.csv
+$ node packages/core/src/cli.ts exemplos/extrato.ofx exemplos/vendas.csv
 ✔ Conciliadas (5)
   02/03/2026      150,00  PIX RECEBIDO ANA          ← V01  [valor exato]
   03/03/2026       89,90  PIX RECEBIDO              ← V02  [valor exato]
@@ -47,10 +56,16 @@ Se mais de uma combinação fecha, ele não chuta: a entrada vai pra lista de am
 - Não desconta taxa de maquininha. Se o banco recebe o valor líquido, a planilha precisa estar em líquido também.
 - Só olha dinheiro entrando. Pagamentos e tarifas do extrato são ignorados.
 
+## Estrutura
+
+| Pasta | O que tem |
+| --- | --- |
+| `packages/core` | Leitura dos arquivos, regras, linha de comando e testes. Sem dependências |
+| `apps/web` | Tela em React com Vite |
+
 ## Testes
 
 ```sh
-npm install
 npm run check
 npm test
 ```

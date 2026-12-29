@@ -1,15 +1,20 @@
 {
   "name": "conciliador",
-  "version": "0.1.0",
   "private": true,
   "type": "module",
   "license": "MIT",
   "engines": {
     "node": ">=22.18"
   },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
-    "check": "tsc",
-    "test": "node --test \"test/*.test.ts\""
+    "dev": "npm run dev -w @conciliador/web",
+    "build": "npm run build --workspaces --if-present",
+    "check": "npm run check --workspaces",
+    "test": "npm test -w @conciliador/core"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

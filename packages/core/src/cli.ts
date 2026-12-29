@@ -7,7 +7,7 @@ import { lerOfx } from "./ofx.ts";
 import type { Lancamento, Resultado } from "./tipos.ts";
 import { decodificar } from "./valores.ts";
 
-const USO = "Uso: node src/cli.ts <extrato.ofx> <vendas.csv> [--dias 3] [--json]";
+const USO = "Uso: node packages/core/src/cli.ts <extrato.ofx> <vendas.csv> [--dias 3] [--json]";
 
 try {
   const { values, positionals } = parseArgs({
