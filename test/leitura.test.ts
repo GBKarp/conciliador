@@ -44,3 +44,19 @@ test("erro do CSV diz a linha", () => {
 test("lê arquivo em Windows-1252", () => {
   assert.equal(decodificar(Uint8Array.from([0x4a, 0x6f, 0xe3, 0x6f])), "João");
 });
+
+test("recusa fração de centavo no OFX em vez de ler como milhar", () => {
+  const ofx = (v: string) => `<OFX><STMTTRN><DTPOSTED>20260302<TRNAMT>${v}<FITID>1</STMTTRN></OFX>`;
+  assert.throws(() => lerOfx(ofx("100.505")), /fração de centavo/);
+  assert.equal(lerOfx(ofx("100.000"))[0]?.centavos, 10_000);
+  assert.equal(lerOfx(ofx("7"))[0]?.centavos, 700);
+});
+
+test("recusa coluna sobrando, que costuma ser vírgula decimal sem aspas", () => {
+  assert.throws(() => lerVendas("id,data,valor\nV1,02/03/2026,150,50"), /mais colunas/);
+});
+
+test("aspas no meio do texto são só texto", () => {
+  const vendas = lerVendas('data;valor;cliente\n02/03/2026;10;Cabo 5"\n02/03/2026;20;Ana\n02/03/2026;30;Tubo 3"');
+  assert.deepEqual(vendas.map((v) => v.descricao), ['Cabo 5"', "Ana", 'Tubo 3"']);
+});

@@ -53,3 +53,16 @@ test("muitas vendas não travam a busca", () => {
   conciliar([l("e", 3, 50_001)], vendas);
   assert.ok(performance.now() - inicio < 2000);
 });
+
+test("vendas grandes também contam no total do dia", () => {
+  const vendas = [l("a", 2, 6000), l("b", 2, 4000), l("c", 2, 50_000)];
+  assert.equal(conciliar([l("e", 3, 10_000)], vendas).pares[0]?.regra, "soma de vendas");
+  const ambigua = conciliar([l("e", 3, 10_000)], [...vendas, l("d", 1, 7000), l("f", 1, 3000), l("g", 1, 90_000)]);
+  assert.deepEqual(ids(ambigua.ambiguas), ["e"]);
+});
+
+test("milhares de vendas não estouram a pilha", () => {
+  const vendas = Array.from({ length: 8000 }, (_, i) => l(`v${i}`, 2, 100));
+  const r = conciliar([l("e", 3, 750_050)], vendas);
+  assert.deepEqual(ids(r.ambiguas), ["e"]);
+});
