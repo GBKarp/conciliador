@@ -4,6 +4,8 @@ Cruza o extrato do banco (OFX) com a planilha de vendas (CSV) e mostra o que bat
 
 Pra pequeno negócio que hoje faz isso no olho, linha por linha.
 
+**[Testar no navegador](https://gbkarp.github.io/conciliador/)**
+
 ![Extrato de um lado, vendas do outro e o que não bateu em vermelho](docs/tela.png)
 
 ## Rodando
