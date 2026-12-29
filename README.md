@@ -15,7 +15,7 @@ $ node src/cli.ts exemplos/extrato.ofx exemplos/vendas.csv
   03/03/2026       89,90  PIX RECEBIDO              ← V02  [valor exato]
   05/03/2026    1.250,00  TED RECEBIDA              ← V06  [valor exato]
   04/03/2026      130,00  CREDITO CARTAO            ← V03 + V04 + V05  [total do dia]
-  06/03/2026      100,00  CREDITO CARTAO            ← V07 + V08  [total do dia]
+  06/03/2026      100,00  CREDITO CARTAO            ← V07 + V08  [soma de vendas]
 
 ✖ Entrou no banco sem venda (1)
   06/03/2026       64,00  DEPOSITO EM DINHEIRO      7
@@ -39,7 +39,7 @@ As regras rodam da mais segura pra menos segura:
 2. **Total do dia:** a entrada é a soma de todas as vendas em aberto de um dia. É o caso do depósito em lote.
 3. **Soma de vendas:** a entrada é a soma de algumas vendas, e só existe **uma** combinação que fecha.
 
-Se mais de uma combinação fecha, ele não chuta: a entrada vai pra lista de ambíguas pra alguém olhar. Com muitas vendas em aberto, a busca para num limite e a entrada também fica sem casar.
+Se mais de uma combinação fecha, ele não chuta: a entrada vai pra lista de ambíguas pra alguém olhar. Com vendas demais em aberto pra testar todas as combinações, a entrada vai pra mesma lista.
 
 ## Limites
 
